@@ -41,16 +41,16 @@ button, select, input {
 }
 
 button {
+  color: white;
   cursor: pointer;
   touch-action: manipulation;
-  color: white;
 }
 
 .app {
   max-width: 520px;
   margin: auto;
   padding: calc(env(safe-area-inset-top) + 18px) 18px
-    calc(env(safe-area-inset-bottom) + 20px);
+  calc(env(safe-area-inset-bottom) + 20px);
 }
 
 header {
@@ -100,7 +100,6 @@ h1 {
   border: 3px solid #394150;
   border-radius: 18px;
   overflow: hidden;
-  background: #141824;
 }
 
 .lamp {
@@ -113,12 +112,10 @@ h1 {
 .lamp::after {
   content: "";
   position: absolute;
-  inset: 12px 8px;
-  border-radius: 5px;
+  inset: 10px 8px;
   background-image:
     radial-gradient(circle, #ffffffcc 1px, transparent 2px);
   background-size: 7px 7px;
-  box-shadow: 0 0 20px #ffffff55;
 }
 
 .preview-label {
@@ -170,24 +167,17 @@ h1 {
 }
 
 .dual {
-  background: linear-gradient(90deg, #0055ff 50%, #ff102c 50%);
+  background: linear-gradient(
+    90deg,
+    #0055ff 50%,
+    #ff102c 50%
+  );
 }
 
-.blue-color {
-  background: #0055ff;
-}
-
-.red-color {
-  background: #ff102c;
-}
-
-.amber-color {
-  background: #ffb000;
-}
-
-.white-color {
-  background: #ffffff;
-}
+.blue-color { background: #0055ff; }
+.red-color { background: #ff102c; }
+.amber-color { background: #ffb000; }
+.white-color { background: #ffffff; }
 
 select {
   width: 100%;
@@ -208,7 +198,7 @@ select {
 #speedValue {
   color: #438cff;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 input[type="range"] {
@@ -266,7 +256,11 @@ input[type="range"] {
   height: 90px;
   border-radius: 50%;
   border: 2px solid #639bff;
-  background: linear-gradient(145deg, #438cff, #0045dc);
+  background: linear-gradient(
+    145deg,
+    #438cff,
+    #0045dc
+  );
   box-shadow: 0 0 28px #0055ff44;
   font-size: 48px;
   line-height: 1;
@@ -321,8 +315,8 @@ input[type="range"] {
   background-image:
     radial-gradient(
       ellipse at center,
-      #ffffff66 0%,
-      transparent 65%
+      #ffffff44 0%,
+      transparent 70%
     ),
     radial-gradient(
       circle,
@@ -331,8 +325,6 @@ input[type="range"] {
       transparent 40%
     );
   background-size: 100% 100%, 24px 24px;
-  opacity: .7;
-  transition: opacity 400ms ease;
 }
 
 .screen-light::after {
@@ -340,24 +332,57 @@ input[type="range"] {
   position: absolute;
   inset: 0;
   background: #000;
-  opacity: .15;
-  transition: opacity 400ms ease;
+  opacity: .20;
+  transition: none;
 }
 
 .screen-light.dim::after {
-  opacity: .35;
-}
-
-.screen-light.dim .led-panel {
-  opacity: .35;
+  opacity: .30;
 }
 
 .screen-light.bright::after {
-  opacity: .03;
+  opacity: .05;
 }
 
-.screen-light.bright .led-panel {
-  opacity: .9;
+/* EFECTO LED EN MOVIMIENTO */
+
+.sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -20%;
+  width: 12%;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff33,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.running .sweep {
+  animation: sweepMove
+    var(--sweep-duration, 1s)
+    linear infinite;
+}
+
+#rightLight .sweep {
+  animation-direction: reverse;
+}
+
+@keyframes sweepMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(1100%);
+  }
+}
+
+#lightScreen.steady .sweep {
+  display: none;
 }
 
 .screen-controls {
@@ -451,9 +476,9 @@ dialog p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .screen-light::after,
-  .led-panel {
-    transition: none;
+  .running .sweep {
+    animation: none;
+    display: none;
   }
 }
 
@@ -465,6 +490,7 @@ dialog p {
 <main class="app">
 
 <header>
+
   <div class="logo">🚨</div>
 
   <h1>
@@ -475,6 +501,7 @@ dialog p {
   <div class="subtitle">
     SIMULADOR DE ILUMINACIÓN
   </div>
+
 </header>
 
 <div class="preview">
@@ -556,8 +583,12 @@ dialog p {
       03 · Secuencial
     </option>
 
+    <option value="sweep">
+      04 · Barrido LED
+    </option>
+
     <option value="steady">
-      04 · Luz fija
+      05 · Luz fija
     </option>
 
   </select>
@@ -573,7 +604,7 @@ dialog p {
     </div>
 
     <span id="speedValue">
-      Normal
+      10 / 10
     </span>
 
   </div>
@@ -581,13 +612,13 @@ dialog p {
   <input id="speed"
     type="range"
     min="1"
-    max="5"
-    value="3"
+    max="10"
+    value="10"
     aria-label="Velocidad">
 
   <div class="speed-labels">
-    <span>Lenta</span>
-    <span>Rápida</span>
+    <span>MUY LENTA</span>
+    <span>MÁXIMA</span>
   </div>
 
 </section>
@@ -634,7 +665,7 @@ dialog p {
 
 <div class="footer">
 
-  POLICE LIGHTS PRO · V2.0 LED<br>
+  POLICE LIGHTS PRO · V3.0<br>
   Simulador recreativo de uso privado.<br>
   No utilizar en carretera ni para suplantar autoridades.
 
@@ -645,11 +676,17 @@ dialog p {
 <div id="lightScreen">
 
   <div class="screen-light" id="leftLight">
+
     <div class="led-panel"></div>
+    <div class="sweep"></div>
+
   </div>
 
   <div class="screen-light" id="rightLight">
+
     <div class="led-panel"></div>
+    <div class="sweep"></div>
+
   </div>
 
   <div class="simulation-label">
@@ -723,27 +760,38 @@ const left = document.getElementById("leftLight");
 const right = document.getElementById("rightLight");
 const warning = document.getElementById("warning");
 
-const speedNames = [
-  "Muy lenta",
-  "Lenta",
-  "Normal",
-  "Media",
-  "Rápida"
-];
-
 const intervals = [
-  1500,
-  1200,
+  3000,
+  2400,
+  1800,
+  1400,
+  1100,
   900,
   700,
+  550,
+  450,
+  350
+];
+
+const sweepSpeeds = [
+  8000,
+  6500,
+  5000,
+  4000,
+  3000,
+  2200,
+  1500,
+  1000,
+  750,
   500
 ];
+
 function saveSettings() {
 
   try {
 
     localStorage.setItem(
-      "policeLightsSettings",
+      "policeLightsV3",
       JSON.stringify({
         mode,
         layout,
@@ -784,8 +832,12 @@ function updateUI() {
   document.getElementById("previewRight")
     .style.setProperty("--lamp-color", selected[1]);
 
-  speedValue.textContent =
-    speedNames[Number(speed.value) - 1];
+  speedValue.textContent = speed.value + " / 10";
+
+  lightScreen.style.setProperty(
+    "--sweep-duration",
+    sweepSpeeds[Number(speed.value) - 1] + "ms"
+  );
 
 }
 
@@ -794,12 +846,17 @@ function loadSettings() {
   try {
 
     const saved = JSON.parse(
-      localStorage.getItem("policeLightsSettings")
+      localStorage.getItem("policeLightsV3")
     );
 
     if(saved) {
 
-      if(Object.hasOwn(colors, saved.mode)) {
+      if(
+        Object.prototype.hasOwnProperty.call(
+          colors,
+          saved.mode
+        )
+      ) {
         mode = saved.mode;
       }
 
@@ -808,15 +865,20 @@ function loadSettings() {
       }
 
       if(
-        ["alternate", "pulse", "sequence", "steady"]
-        .includes(saved.pattern)
+        [
+          "alternate",
+          "pulse",
+          "sequence",
+          "sweep",
+          "steady"
+        ].includes(saved.pattern)
       ) {
         pattern.value = saved.pattern;
       }
 
       if(
         Number(saved.speed) >= 1 &&
-        Number(saved.speed) <= 5
+        Number(saved.speed) <= 10
       ) {
         speed.value = saved.speed;
       }
@@ -866,34 +928,22 @@ pattern.addEventListener("change", saveSettings);
 
 function setIntensity(element, intensity) {
 
-  element.classList.remove("bright", "dim");
-
-  element.classList.add(
-    intensity ? "bright" : "dim"
-  );
+  element.classList.toggle("bright", intensity);
+  element.classList.toggle("dim", !intensity);
 
 }
 
 function renderLights() {
 
   const [a, b] = colors[mode];
-
   const type = pattern.value;
 
   left.style.setProperty("--lamp-color", a);
   right.style.setProperty("--lamp-color", b);
 
-  if(layout === "full") {
+  if(layout === "full" && mode !== "dual") {
 
-    if(mode === "dual") {
-
-      right.style.display = "block";
-
-    } else {
-
-      right.style.display = "none";
-
-    }
+    right.style.display = "none";
 
   } else {
 
@@ -901,7 +951,7 @@ function renderLights() {
 
   }
 
-  if(type === "steady") {
+  if(type === "steady" || type === "sweep") {
 
     setIntensity(left, true);
     setIntensity(right, true);
@@ -967,12 +1017,18 @@ function startLights() {
 
   lightScreen.classList.add("running");
 
+  lightScreen.classList.toggle(
+    "steady",
+    pattern.value === "steady"
+  );
+
   document.body.style.overflow = "hidden";
 
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
+  updateUI();
   renderLights();
 
   if(reducedMotion) {
@@ -980,7 +1036,10 @@ function startLights() {
     setIntensity(left, true);
     setIntensity(right, true);
 
-  } else if(pattern.value !== "steady") {
+  } else if(
+    pattern.value !== "steady" &&
+    pattern.value !== "sweep"
+  ) {
 
     timer = setInterval(
       renderLights,
@@ -1001,7 +1060,7 @@ function stopLights() {
   clearInterval(timer);
   timer = null;
 
-  lightScreen.classList.remove("running");
+  lightScreen.classList.remove("running", "steady");
 
   document.body.style.overflow = "";
 
