@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Police Lights">
+<meta name="theme-color" content="#090b12">
+<title>POLICE LIGHTS PRO</title>
+
+<style>
+:root {
+  --bg: #090b12;
+  --panel: #151924;
+  --border: #303747;
+  --blue: #2874ff;
+  --text: #f5f7ff;
+  --muted: #8d96aa;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+button, select, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  color: white;
+}
+
+.app {
+  max-width: 520px;
+  margin: auto;
+  padding: calc(env(safe-area-inset-top) + 18px) 18px
+    calc(env(safe-area-inset-bottom) + 20px);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.pro {
+  color: #438cff;
+}
+
+.preview {
+  background: #05060b;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.lightbar {
+  display: flex;
+  width: 84%;
+  height: 57px;
+  border: 4px solid #252b39;
+  border-radius: 20px;
+  background: #10131b;
+  overflow: hidden;
+}
+
+.lamp {
+  flex: 1;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 6px,
+    #ffffff22 7px,
+    transparent 8px
+  );
+}
+
+.lamp.blue {
+  background-color: #0055ff;
+  box-shadow: inset 0 0 20px #80baff;
+}
+
+.lamp.red {
+  background-color: #ff102c;
+  box-shadow: inset 0 0 20px #ff9a9a;
+}
+
+.preview-label {
+  position: absolute;
+  bottom: 8px;
+  font-size: 9px;
+  color: #858da0;
+  letter-spacing: 2px;
+}
+
+.section {
+  margin-top: 22px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 11px;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.mode {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px 3px;
+  font-size: 11px;
+  min-height: 77px;
+}
+
+.mode.active, .layout.active {
+  border-color: #438cff;
+  background: #142344;
+  box-shadow: inset 0 0 0 1px #438cff;
+}
+
+.swatch {
+  display: block;
+  height: 20px;
+  width: 30px;
+  margin: 0 auto 10px;
+  border-radius: 6px;
+}
+
+.dual {
+  background: linear-gradient(90deg, #0055ff 50%, #ff102c 50%);
+}
+
+.blue-color { background: #0055ff; }
+.red-color { background: #ff102c; }
+.amber-color { background: #ffb000; }
+.white-color { background: #ffffff; }
+
+select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--panel);
+  color: white;
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+.speed-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+#speedValue {
+  color: #438cff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+}
+
+.speed-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.layouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.layout {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 8px;
+  font-size: 13px;
+}
+
+.layout-icon {
+  width: 34px;
+  height: 23px;
+  border: 2px solid white;
+  border-radius: 5px;
+  margin: 0 auto 9px;
+}
+
+.layout-icon.split {
+  background: linear-gradient(
+    90deg,
+    transparent 47%,
+    white 47%,
+    white 53%,
+    transparent 53%
+  );
+}
+
+.power-area {
+  text-align: center;
+  margin-top: 26px;
+}
+
+.power {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid #639bff;
+  background: linear-gradient(145deg, #438cff, #0045dc);
+  box-shadow: 0 0 28px #0055ff44;
+  font-size: 48px;
+  line-height: 1;
+}
+
+.power:active {
+  transform: scale(.95);
+}
+
+.power-text {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-top: 10px;
+  color: #6a9eff;
+}
+
+.footer {
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 24px;
+}
+
+#lightScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  overflow: hidden;
+}
+
+#lightScreen.running {
+  display: flex;
+}
+
+.screen-light {
+  flex: 1;
+  height: 100%;
+  background: #000;
+  transition: background-color 150ms linear;
+}
+
+.screen-controls {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: min(85%, 350px);
+  padding: 10px;
+  background: #0009;
+  border: 1px solid #ffffff44;
+  border-radius: 40px;
+  backdrop-filter: blur(12px);
+}
+
+.screen-controls button {
+  background: transparent;
+  border: none;
+  font-size: 23px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.screen-controls .stop {
+  width: 52px;
+  height: 52px;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.simulation-label {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0009;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+dialog {
+  width: min(90%, 400px);
+  background: #171b26;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+}
+
+dialog::backdrop {
+  background: #000c;
+}
+
+dialog h2 {
+  margin-top: 0;
+}
+
+dialog p {
+  color: #c0c7d6;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.dialog-button {
+  background: #2469ed;
+  border: none;
+  padding: 13px;
+  border-radius: 12px;
+  width: 100%;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.cancel-button {
+  background: #303747;
+}
+
+@media (orientation: landscape) {
+  .screen-controls {
+    bottom: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<header>
+  <div class="logo">🚨</div>
+  <h1>POLICE LIGHTS <span class="pro">PRO</span></h1>
+  <div class="subtitle">SIMULADOR DE ILUMINACIÓN</div>
+</header>
+
+<div class="preview">
+  <div class="lightbar">
+    <div id="previewLeft" class="lamp blue"></div>
+    <div id="previewRight" class="lamp red"></div>
+  </div>
+  <div class="preview-label">VISTA PREVIA</div>
+</div>
+
+<section class="section">
+  <div class="section-title">Modo de iluminación</div>
+
+  <div class="modes">
+
+    <button class="mode active" data-mode="dual">
+      <span class="swatch dual"></span>
+      Azul / Rojo
+    </button>
+
+    <button class="mode" data-mode="blue">
+      <span class="swatch blue-color"></span>
+      Azul
+    </button>
+
+    <button class="mode" data-mode="red">
+      <span class="swatch red-color"></span>
+      Rojo
+    </button>
+
+    <button class="mode" data-mode="amber">
+      <span class="swatch amber-color"></span>
+      Ámbar
+    </button>
+
+    <button class="mode" data-mode="white">
+      <span class="swatch white-color"></span>
+      Blanco
+    </button>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">Patrón de iluminación</div>
+
+  <select id="pattern">
+    <option value="alternate">01 · Alterno clásico</option>
+    <option value="pulse">02 · Pulsación simultánea</option>
+    <option value="sequence">03 · Secuencial</option>
+    <option value="steady">04 · Luz fija</option>
+  </select>
+</section>
+
+<section class="section">
+
+  <div class="speed-header">
+    <div class="section-title">Velocidad</div>
+    <span id="speedValue">Normal</span>
+  </div>
+
+  <input id="speed" type="range"
+    min="1" max="5" value="3"
+    aria-label="Velocidad de iluminación">
+
+  <div class="speed-labels">
+    <span>Lenta</span>
+    <span>Rápida</span>
+  </div>
+
+</section>
+
+<section class="section">
+  <div class="section-title">Modo de pantalla</div>
+
+  <div class="layouts">
+
+    <button class="layout" data-layout="full">
+      <div class="layout-icon"></div>
+      Pantalla completa
+    </button>
+
+    <button class="layout active" data-layout="split">
+      <div class="layout-icon split"></div>
+      Pantalla dividida
+    </button>
+
+  </div>
+</section>
+
+<div class="power-area">
+  <button class="power" id="startButton"
+    aria-label="Activar iluminación">⏻</button>
+  <div class="power-text">ACTIVAR</div>
+</div>
+
+<div class="footer">
+  POLICE LIGHTS PRO · V1.0<br>
+  Simulador recreativo de uso privado.<br>
+  No utilizar en carretera ni para suplantar autoridades.
+</div>
+
+</main>
+
+<div id="lightScreen">
+
+  <div class="screen-light" id="leftLight"></div>
+  <div class="screen-light" id="rightLight"></div>
+
+  <div class="simulation-label">SIMULACIÓN</div>
+
+  <div class="screen-controls">
+
+    <button id="backButton"
+      aria-label="Volver">‹</button>
+
+    <button class="stop" id="stopButton"
+      aria-label="Detener">■</button>
+
+    <button id="settingsButton"
+      aria-label="Configuración">⚙</button>
+
+  </div>
+
+</div>
+
+<dialog id="warning">
+
+  <h2>⚠️ Aviso de seguridad</h2>
+
+  <p>
+    Esta aplicación contiene cambios de iluminación
+    que pueden afectar a personas con fotosensibilidad.
+  </p>
+
+  <p>
+    Utilizar únicamente en un entorno privado.
+    No utilizar mientras se conduce ni para
+    hacerse pasar por servicios de emergencia.
+  </p>
+
+  <button class="dialog-button" id="confirmButton">
+    Aceptar y activar
+  </button>
+
+  <button class="dialog-button cancel-button" id="cancelButton">
+    Cancelar
+  </button>
+
+</dialog>
+
+<script>
+
+const colors = {
+  dual: ["#0055ff", "#ff102c"],
+  blue: ["#0055ff", "#0055ff"],
+  red: ["#ff102c", "#ff102c"],
+  amber: ["#ffb000", "#ffb000"],
+  white: ["#ffffff", "#ffffff"]
+};
+
+const dark = "#000000";
+
+let mode = "dual";
+let layout = "split";
+let timer = null;
+let wakeLock = null;
+let step = 0;
+let running = false;
+
+const pattern = document.getElementById("pattern");
+const speed = document.getElementById("speed");
+const speedValue = document.getElementById("speedValue");
+const lightScreen = document.getElementById("lightScreen");
+const left = document.getElementById("leftLight");
+const right = document.getElementById("rightLight");
+const warning = document.getElementById("warning");
+
+const speedNames = [
+  "Muy lenta",
+  "Lenta",
+  "Normal",
+  "Media",
+  "Rápida"
+];
+
+const intervals = [
+  1500,
+  1250,
+  1000,
+  750,
+  500
+];
+
+function saveSettings() {
+  try {
+    localStorage.setItem("policeLightsSettings", JSON.stringify({
+      mode,
+      layout,
+      pattern: pattern.value,
+      speed: speed.value
+    }));
+  } catch (e) {}
+}
+
+function updateUI() {
+
+  document.querySelectorAll(".mode").forEach(button => {
+    const active = button.dataset.mode === mode;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active);
+  });
+
+  document.querySelectorAll(".layout").forEach(button => {
+    const active = button.dataset.layout === layout;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active);
+  });
+
+  const selected = colors[mode];
+
+  document.getElementById("previewLeft")
+    .style.backgroundColor = selected[0];
+
+  document.getElementById("previewRight")
+    .style.backgroundColor = selected[1];
+
+  speedValue.textContent = speedNames[Number(speed.value) - 1];
+
+}
+
+function loadSettings() {
+  try {
+
+    const saved = JSON.parse(
+      localStorage.getItem("policeLightsSettings")
+    );
+
+    if (saved) {
+      if (colors[saved.mode]) mode = saved.mode;
+
+      if (["full", "split"].includes(saved.layout)) {
+        layout = saved.layout;
+      }
+
+      if (["alternate", "pulse", "sequence", "steady"]
+          .includes(saved.pattern)) {
+        pattern.value = saved.pattern;
+      }
+
+      if (Number(saved.speed) >= 1 && Number(saved.speed) <= 5) {
+        speed.value = saved.speed;
+      }
+    }
+
+  } catch (e) {}
+
+  updateUI();
+}
+
+document.querySelectorAll(".mode").forEach(button => {
+  button.addEventListener("click", () => {
+    mode = button.dataset.mode;
+    updateUI();
+    saveSettings();
+  });
+});
+
+document.querySelectorAll(".layout").forEach(button => {
+  button.addEventListener("click", () => {
+    layout = button.dataset.layout;
+    updateUI();
+    saveSettings();
+  });
+});
+
+speed.addEventListener("input", () => {
+  updateUI();
+  saveSettings();
+});
+
+pattern.addEventListener("change", saveSettings);
+
+function paint(a, b) {
+  left.style.backgroundColor = a;
+  right.style.backgroundColor = b;
+}
+
+function renderLights() {
+
+  const [a, b] = colors[mode];
+  const type = pattern.value;
+
+  if (layout === "full") {
+
+    right.style.display = "none";
+
+    if (type === "steady") {
+      paint(a, dark);
+    } else if (type === "pulse") {
+      paint(step % 2 === 0 ? a : dark, dark);
+    } else if (type === "sequence") {
+      const sequence = [a, dark, b, dark];
+      paint(sequence[step % 4], dark);
+    } else {
+      paint(step % 2 === 0 ? a :
+        (mode === "dual" ? b : dark), dark);
+    }
+
+  } else {
+
+    right.style.display = "block";
+
+    if (type === "steady") {
+      paint(a, b);
+    } else if (type === "pulse") {
+      step % 2 === 0 ? paint(a, b) : paint(dark, dark);
+    } else if (type === "sequence") {
+
+      const sequence = [
+        [a, dark],
+        [dark, dark],
+        [dark, b],
+        [dark, dark]
+      ];
+
+      paint(...sequence[step % 4]);
+
+    } else {
+      step % 2 === 0 ? paint(a, dark) : paint(dark, b);
+    }
+
+  }
+
+  step++;
+}
+
+async function keepAwake() {
+
+  if ("wakeLock" in navigator && running) {
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+
+      if (!running && wakeLock) {
+        await wakeLock.release();
+        wakeLock = null;
+      }
+
+    } catch (e) {}
+  }
+
+}
+
+function startLights() {
+
+  if (running) return;
+
+  running = true;
+  step = 0;
+
+  lightScreen.classList.add("running");
+  document.body.style.overflow = "hidden";
+
+  renderLights();
+
+  if (pattern.value !== "steady") {
+    timer = setInterval(
+      renderLights,
+      intervals[Number(speed.value) - 1]
+    );
+  }
+
+  keepAwake();
+}
+
+function stopLights() {
+
+  running = false;
+
+  clearInterval(timer);
+  timer = null;
+
+  paint(dark, dark);
+
+  lightScreen.classList.remove("running");
+  document.body.style.overflow = "";
+
+  if (wakeLock) {
+    wakeLock.release().catch(() => {});
+    wakeLock = null;
+  }
+
+}
+
+document.getElementById("startButton")
+  .addEventListener("click", () => {
+    warning.showModal();
+  });
+
+document.getElementById("confirmButton")
+  .addEventListener("click", () => {
+    warning.close();
+    startLights();
+  });
+
+document.getElementById("cancelButton")
+  .addEventListener("click", () => {
+    warning.close();
+  });
+
+document.getElementById("stopButton")
+  .addEventListener("click", stopLights);
+
+document.getElementById("backButton")
+  .addEventListener("click", stopLights);
+
+document.getElementById("settingsButton")
+  .addEventListener("click", stopLights);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && running) {
+    stopLights();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") stopLights();
+});
+
+loadSettings();
+
+</script>
+
+</body>
+</html>
